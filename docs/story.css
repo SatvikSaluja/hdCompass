@@ -1,0 +1,422 @@
+:root {
+  --ink: #102e39;
+  --a: #00766d;
+  --b: #7855bb;
+  --c: #c45019;
+  --line: #cfdfdb;
+  color: var(--ink);
+  background: #f5f7f3;
+  font:
+    17px/1.55 system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+figure {
+  margin: 0;
+}
+a {
+  color: var(--a);
+  text-underline-offset: 4px;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+main,
+nav {
+  max-width: 1190px;
+  margin: auto;
+  padding: 0 30px;
+}
+nav,
+.route,
+.states {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+nav {
+  height: 66px;
+  font-size: 14px;
+  overflow: auto;
+  white-space: nowrap;
+}
+nav a,
+.route a {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 600;
+}
+nav a:hover,
+.route a:hover,
+nav .active {
+  color: var(--a);
+  text-decoration: underline;
+}
+.brand {
+  font-size: 20px;
+  letter-spacing: -1px;
+  margin-right: auto;
+}
+.brand i {
+  font-style: normal;
+  color: var(--a);
+  font-size: 26px;
+}
+nav a:last-child {
+  color: var(--a);
+}
+.hero,
+.pair,
+.three,
+.stats {
+  display: grid;
+  align-items: stretch;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.hero {
+  align-items: center;
+  padding: 38px 0 30px;
+  gap: 0;
+}
+.hero figure {
+  background: radial-gradient(ellipse, #1b4653, #0b2432 75%);
+  border-radius: 22px;
+  color: white;
+  overflow: hidden;
+}
+.hero figcaption {
+  text-align: center;
+  font-size: 13px;
+  padding: 0 10px 18px;
+  color: #c4dedc;
+}
+h1,
+h2,
+aside {
+  font:
+    normal clamp(46px, 6.4vw, 85px)/1.01 Georgia,
+    serif;
+  letter-spacing: -0.052em;
+  margin: 22px 0;
+}
+h2 {
+  font-size: clamp(36px, 4vw, 55px);
+  max-width: 900px;
+}
+h3 {
+  font-size: 1.14rem;
+  line-height: 1.3;
+  margin: 30px 0 12px;
+  letter-spacing: -0.025em;
+}
+article h3 {
+  margin: 0 0 14px;
+}
+article small + h3 {
+  margin-top: 10px;
+}
+p {
+  max-width: 800px;
+  margin: 12px 0 24px;
+}
+.hero p {
+  font-size: 20px;
+  max-width: 440px;
+  margin-bottom: 30px;
+}
+.cta,
+button {
+  display: inline-block;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  text-decoration: none;
+  font: 600 15px system-ui;
+  cursor: pointer;
+}
+button:hover,
+.cta:hover {
+  background: var(--a);
+}
+small {
+  color: var(--a);
+  font: 600 12px/1.5 monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.stats {
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid var(--line);
+  padding: 22px 0;
+  color: #49616a;
+  font-size: 14px;
+}
+.stats b {
+  display: block;
+  color: var(--ink);
+  font: normal 39px Georgia;
+}
+.route {
+  padding: 25px 0;
+  color: var(--a);
+  flex-wrap: wrap;
+}
+.pair,
+.three {
+  margin: 18px 0;
+}
+.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+section {
+  padding: 48px 0;
+  border-top: 1px solid var(--line);
+}
+section,
+main {
+  scroll-margin-top: 70px;
+}
+article {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: 22px;
+  min-width: 0;
+}
+article p,
+details,
+footer,
+output,
+label {
+  font-size: 15px;
+  color: #415d64;
+}
+article p {
+  margin-bottom: 0;
+}
+.flow,
+.states {
+  padding: 16px;
+  border-radius: 10px;
+  background: #e3efea;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  margin: 16px 0;
+}
+.states b:nth-child(1) {
+  color: var(--a);
+}
+.states b:nth-child(2) {
+  color: var(--b);
+}
+.states b:last-child {
+  color: #a33b0e;
+}
+canvas,
+svg,
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+svg {
+  font: 13px system-ui;
+  fill: var(--ink);
+}
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+input {
+  accent-color: var(--a);
+  max-width: 48vw;
+}
+select {
+  padding: 7px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+output {
+  margin-left: 10px;
+}
+aside {
+  background: var(--ink);
+  color: #e0fff3;
+  font-size: clamp(25px, 3vw, 38px);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  padding: 32px;
+  border-radius: 16px;
+}
+details {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  font-weight: 650;
+  color: var(--a);
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.challenge {
+  margin-top: 64px;
+}
+table {
+  width: 100%;
+  border-spacing: 4px;
+  table-layout: fixed;
+  font-size: 15px;
+}
+td,
+th {
+  padding: 9px;
+  text-align: center;
+  border-radius: 5px;
+  background: white;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+  width: 46%;
+}
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+}
+footer {
+  padding: 12px 0 60px;
+  line-height: 2.2;
+}
+.dash {
+  stroke-dasharray: 7 5;
+  animation: move 3s linear infinite;
+}
+@keyframes move {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+@media (max-width: 760px) {
+  main,
+  nav {
+    padding: 0 14px;
+  }
+  .hero,
+  .three,
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .hero {
+    padding-top: 25px;
+  }
+  .hero p {
+    font-size: 17px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero figure {
+    margin-top: 14px;
+  }
+  .route,
+  .states {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .route {
+    flex-direction: column;
+  }
+  .states {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  article {
+    padding: 14px;
+  }
+  section {
+    padding: 32px 0;
+  }
+  table {
+    font-size: 13px;
+  }
+  td,
+  th {
+    padding: 6px;
+  }
+  h1 {
+    font-size: 54px;
+  }
+  .stats b {
+    font-size: 34px;
+  }
+  aside {
+    padding: 20px;
+  }
+  nav {
+    height: 56px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash {
+    animation: none;
+  }
+}
+.spectrum {
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    #eb5656,
+    #ebeb56,
+    #56eb56,
+    #56ebeb,
+    #5656eb,
+    #eb56eb,
+    #eb5656
+  );
+  margin-top: 20px;
+}
+.ticks {
+  text-align: center;
+  font-size: 12px;
+  margin-top: 8px;
+}
+#motion {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  font-size: 12px;
+  padding: 8px 14px;
+  z-index: 6;
+  box-shadow: 0 2px 10px #0002;
+}
+.paused .dash {
+  animation-play-state: paused;
+}
+.flow span {
+  display: inline-block;
+}
+.states b:nth-child(1) {
+  color: #006860;
+}
+.states b:nth-child(2) {
+  color: #6544a6;
+}
+.hero h1 {
+  font-size: clamp(44px, 6vw, 80px);
+}

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hdcompass — Results</title>
+<style>
+:root{color-scheme:light;--ink:#1e2933;--muted:#53616c;--rule:#dce2e6;--accent:#175b49}*{box-sizing:border-box}body{margin:0;background:#fafbf9;color:var(--ink);font:16px/1.65 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:42px 24px 64px}header{border-bottom:2px solid var(--ink);padding-bottom:24px}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2;margin:8px 0 16px;letter-spacing:-.035em}h2{font-size:1.65rem;margin:0 0 8px}h3{font-size:1.1rem;margin:28px 0 8px}p{max-width:850px}a{color:#165e79;text-underline-offset:3px}nav{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px}.meta,small,caption{color:var(--muted);font-size:.88rem}section{padding:34px 0;border-bottom:1px solid var(--rule);scroll-margin-top:20px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.9rem;margin:14px 0 22px;font-variant-numeric:tabular-nums}caption{text-align:left;margin-bottom:10px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}th{background:#edf0ed;white-space:normal}td{white-space:nowrap}details{margin:20px 0}summary{cursor:pointer;font-weight:600}li{margin:7px 0}.source-list{columns:2;overflow-wrap:anywhere}footer{font-size:.88rem;color:var(--muted);padding-top:22px}@media(max-width:650px){main{padding:24px 16px}.source-list{columns:1}th,td{padding:8px}section{padding:26px 0}}@media print{body{background:white}main{max-width:none;padding:0}.scroll{overflow:visible}table{font-size:8pt}nav{display:none}details>*{display:block}.source-list{columns:1}}
+
+
+.lead-figure{margin:28px 0 0;padding-bottom:28px;border-bottom:1px solid var(--rule)}.lead-figure img{display:block;width:100%;max-width:540px;height:auto;margin:0 auto;background:white}.lead-figure figcaption{max-width:720px;margin:16px auto 0;color:var(--muted);font-size:.92rem}.lead-figure figcaption strong{color:var(--ink)}
+main{max-width:980px}nav{gap:6px 20px;font-size:.94rem}h2,h3{line-height:1.3}
+:is(#results,#sleep) td:not(:first-child),:is(#results,#sleep) th:not(:first-child){text-align:right}
+:is(#results,#sleep) td:first-child,#validation td{white-space:normal}
+tbody tr:hover{background:#f0f4f2}dt{margin-top:12px}dd{margin:0;max-width:76ch}
+.lead-figure{display:flex;align-items:center;gap:32px;margin:0;padding:22px 0}
+.lead-figure>a{flex:0 0 46%}.lead-figure figcaption{margin:0}
+@media(max-width:650px){.lead-figure{display:block}.lead-figure figcaption{margin-top:12px}h2{font-size:1.35rem}table{font-size:.85rem}}
+#stability img{width:100%;height:auto}summary{cursor:pointer;color:var(--accent);font-weight:600}.failure td{background:#fff0dc;color:#743909;font-weight:600}#independent td:first-child,#stability td:first-child{white-space:normal}details{margin:20px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="meta">hdcompass · Results · 21 December 2026</div>
+  <h1>How the neural compass moves and recovers</h1>
+  <p>In Mouse32, a decoder trained on spikes alone estimated head direction with a mean error of <strong>23°</strong> during held-out wake periods. A decoder trained with tracked angles averaged 12°.</p>
+  <p>The compass signal showed predictable changes during sleep. But two outside signals mimicked recovery in <strong>40 of 40 simulations</strong>. The recordings alone cannot establish that the circuit repairs itself.</p>
+  <nav aria-label="Page sections"><a href="detailed-results.html">Detailed results explorer</a><a href="#results">Wake decoding</a><a href="#sleep">Sleep</a><a href="#validation">Validation</a><a href="#stability">Stability</a><a href="#independent">Independent checks</a><a href="#terms">Reading the scores</a><a href="#sources">Source records</a><a href="report.html">Phase I report</a><a href="archive.html">Phase I reports and figures</a></nav>
+</header>
+<figure class="lead-figure">
+  <a href="results/mouse32_frozen/ring.png" aria-label="Open the recovered ring figure at full size"><img src="results/mouse32_frozen/ring.png" width="540" height="480" fetchpriority="high" alt="Two-dimensional embedding of Mouse32 wake neural activity forming a broad ring, coloured by tracked head direction from zero to two pi radians."></a>
+  <figcaption><strong>Mouse32 during wake.</strong> Each point represents the firing rates of 19 neurons in the anterodorsal thalamic nucleus (ADn) at one moment. Isomap places similar patterns near one another. The position around the ring gives an estimate of direction.<br><br>Colour shows the animal’s tracked heading. Nearby colours around the ring indicate similar tracked headings. <a href="results/mouse32_frozen/ring.png">Full-size figure</a></figcaption>
+</figure>
+
+<section id="results">
+  <h2>Wake decoding accuracy</h2>
+  <p>The hidden Markov model (HMM) links neighbouring 20 ms intervals so that the estimated direction tends to change smoothly. In Mouse32 this reduced error by <strong>30%</strong> compared with decoding each interval independently. The HMM also had lower error in all 22 post-subiculum sessions.</p>
+  <div class="scroll"><table>
+    <caption>Mean absolute angular error (MAE), measured along the shorter arc. Random guesses average 90° (1.57 rad).</caption>
+    <thead><tr><th scope="col">Estimate</th><th scope="col">Mouse32<br>Held-out error</th><th scope="col">Post-subiculum<br>Median of 22 sessions</th></tr></thead>
+    <tbody>
+      <tr><td>Unsupervised ring angle</td><td>24° (0.420 rad)</td><td>23° (0.40 rad)</td></tr>
+      <tr><td>Label-free HMM</td><td>23° (0.406 rad)</td><td>21° (0.36 rad)</td></tr>
+      <tr><td>Independent-bin decoder, ring tuning</td><td>33° (0.581 rad)</td><td>33° (0.57 rad)</td></tr>
+      <tr><td>HMM with tracked-angle tuning</td><td>12° (0.207 rad)</td><td>11° (0.19 rad)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">Mouse32-140822 included 19 of 31 ADn neurons firing at least once per second on average during wake. We estimated the ring from all wake spikes, then alternated 60-second blocks for fitting and testing. Tracked angles set the ring’s orientation and zero point on training blocks. Only the supervised reference used them to learn neuronal tuning.</p>
+  <p class="meta">The post-subiculum column summarises whole sessions. The two columns use different evaluation procedures, so the smaller median alone cannot establish better performance in that region. <a href="results/validation/real.json">Mouse32 validation data</a></p>
+</section>
+<section id="sleep">
+  <h2>How the decoded direction changes during sleep</h2>
+  <p>We used the firing patterns learned during wake to estimate the internal direction during sleep. The diffusion scale (σ) describes how quickly that estimate can wander. It measures change in the neural signal, not physical head movement.</p>
+  <div class="scroll"><table>
+    <caption>Mouse32 recording time included 32.6 minutes of wake, 42.8 minutes of rapid-eye-movement sleep (REM) and 206.7 minutes of slow-wave sleep (SWS).</caption>
+    <thead><tr><th scope="col">State</th><th scope="col">σ (rad/√s)</th><th scope="col">Median |speed| (rad/s)</th><th scope="col">Mean circular variance</th></tr></thead>
+    <tbody><tr><td>Wake</td><td>0.545</td><td>0.66</td><td>0.0058</td></tr><tr><td>REM</td><td>0.958</td><td>1.26</td><td>0.0137</td></tr><tr><td>SWS</td><td>2.966</td><td>5.16</td><td>0.0676</td></tr></tbody>
+  </table></div>
+  <p>Median speed rose from 0.66 rad/s during wake to 5.16 rad/s in SWS. The estimates also became less precise. Adjusting all neurons for the same change in firing rate left σ unchanged and worsened the fit.</p>
+  <p><strong>How much uncertainty?</strong> In a separate check using tracked-angle tuning, the model’s 90% credible sets contained the true heading only 64% of the time on held-out wake data. Circular variance helps compare states, but the model understates absolute uncertainty.</p>
+  <h3>Replication in post-subiculum</h3>
+  <div class="scroll"><table>
+    <caption>The pre-specified analysis covered 22 sessions without optogenetic stimulation in <a href="results/dandi000939/summary.json">DANDI:000939</a>. We compared open-field wake with home-cage sleep, using NREM periods for SWS. REM comparisons include only the 20 sessions with at least 60 seconds of REM.</caption>
+    <thead><tr><th scope="col">Comparison</th><th scope="col">Sessions in predicted direction</th><th scope="col">Median ratio</th><th scope="col">One-sided paired Wilcoxon p</th></tr></thead>
+    <tbody><tr><td>σ SWS &gt; wake</td><td>21/22</td><td>3.1×</td><td>1.8 × 10⁻⁵</td></tr><tr><td>σ SWS &gt; REM</td><td>19/20</td><td>3.1×</td><td>4.4 × 10⁻⁵</td></tr><tr><td>Circular variance SWS &gt; wake</td><td>21/22</td><td>6.5×</td><td>4.8 × 10⁻⁷</td></tr></tbody>
+  </table></div>
+  <p>The median SWS diffusion scale was 3.1 times the wake value. Mouse32 showed higher diffusion during REM than during wake. In the post-subiculum, REM and wake estimates matched at the available grid resolution in 15 of 20 sessions. REM estimates were lower in the other five.</p>
+</section>
+<section id="validation">
+  <h2>Validation and limitations</h2>
+  <h3>Detecting the ring</h3>
+  <div class="scroll"><table>
+    <caption>Topology outcomes reported for the original and frozen density-filtered tests.</caption>
+    <thead><tr><th scope="col">Evaluation</th><th scope="col">Original test</th><th scope="col">Density-filtered test</th></tr></thead>
+    <tbody><tr><td>Mouse32 full wake</td><td>No ring detected, score 1.04, p = 0.48</td><td>Ring detected, score 4.92, p = 1/201</td></tr><tr><td>Synthetic sweep</td><td>33/36 configurations</td><td>36/36 configurations</td></tr><tr><td>Post-subiculum</td><td>—</td><td>12/22 sessions</td></tr></tbody>
+  </table></div>
+  <p>The original test found no significant ring in Mouse32. After seeing that result, we tested a filter that removes sparsely populated parts of the embedding. We fixed the procedure before analysing the second dataset. <a href="results/validation/topology.json">Topology test data</a></p>
+  <p>In the 10 sessions where the test missed a ring, the decoder still achieved a median error of 0.46 rad (26°), compared with 0.33 rad (19°) in the 12 sessions where it detected one. This exploratory comparison also found more head-direction cells in the latter group.</p>
+  <h3>Ground-truth simulations</h3>
+  <p>Two 17,000-second synthetic sessions put label-free decoding within 0.012 rad of a true-model decoder in every state. Wake and REM σ are recovered to the nearest grid point. Synthetic wake/REM 90% posterior sets cover roughly 90–92% of true angles; coverage falls to about 82% in SWS with jumps.</p>
+  <h3>Limits of the analysis</h3>
+  <ul>
+    <li>ADn evidence comes from one animal and one session; the 22-session replication is in a different brain region.</li>
+    <li>σ is fitted on a coarse grid with a factor of 1.76 between adjacent values.</li>
+    <li>Jump probability is fixed at zero. Decoded jump counts underestimate synthetic SWS jumps by about 20×.</li>
+    <li>The original sleep decoder assumes wake tuning. Later experiments tested changes in firing strength and preferences.</li>
+  </ul>
+</section>
+<section id="stability">
+<h2>Does the compass recover after a disturbance?</h2>
+<p>Imagine the mouse keeps facing east. If some neurons suddenly fall quiet, will the usual east-facing pattern return? We measured how far activity moved away from its usual pattern and how quickly that difference faded. We also measured movement <em>around</em> the ring, which changes the estimated direction.</p>
+<h3>Phase II · How quickly do deviations fade?</h3>
+<div class="scroll"><table>
+<caption>Mouse32, 100 ms windows. Brackets give 95% block bootstrap intervals conditional on the fitted curve. Events are naturally occurring departures.</caption>
+<thead><tr><th>State</th><th>Events</th><th>Apparent return rate κ (/s)</th><th>Decay time</th><th>Displacement σ (rad/√s)</th></tr></thead>
+<tbody><tr><td>Wake</td><td>63</td><td>2.17 [1.79–2.62]</td><td>462 ms</td><td>0.824</td></tr>
+<tr><td>REM</td><td>70</td><td>1.63 [1.22–2.17]</td><td>615 ms</td><td>0.928</td></tr>
+<tr><td>SWS</td><td>376</td><td>14.66 [13.32–16.13]</td><td>68 ms</td><td>0.871</td></tr></tbody></table></div>
+<p><strong>68 ms is shorter than one observation window.</strong> The fitted curve extrapolates that time. In all 22 post-subiculum sessions the apparent return rate was higher in SWS than wake, but averaging nearby observations reduced the median SWS rate from 15.39 to 3.66 per second. A simpler forecast without added decay beat the first joint model in 59 of 64 comparisons.</p>
+<details><summary>View the movement fields and recovery curves</summary><a href="experiments/stability/fields.png"><img loading="lazy" src="experiments/stability/fields.png" alt="Mouse32 angular drift, observed and shuffled event curves, and local transverse responses in three states"></a><p>Shuffled activity also falls after an unusually large deviation. This can happen simply because extreme measurements rarely repeat.</p></details>
+<h3>Why the angular results disagree</h3>
+<p>The original 20 ms HMM fitted higher σ in SWS in 21/22 sessions. The 100 ms refit did so in 20/22. Directly measuring how far the angle moved gave 9/22 in Phase II. These methods ask different questions. An angle can travel a full turn and finish where it began.</p>
+<p>Phase III compared two time ranges using the same 20 ms observations. Squared angular displacement grew faster in SWS in <strong>21/22</strong> sessions over 20–200 ms and <strong>0/22</strong> over 200–1,000 ms. At 100 ms a model allowing occasional jumps predicted angular changes better than either tested Gaussian alternative in 61/61 eligible comparisons. Decoder errors could also cause apparent jumps. We could not establish whether the compass favours certain directions on its own.</p>
+<h3>Phase III · Can we predict recovery?</h3>
+<p>The first forecast dropped a persistent part of the deviation. Including it reduced average error in all 64 comparisons at 100 ms. We then asked whether the corrected forecast beat three simpler alternatives on unseen time blocks. A pass required at least five test blocks and a bootstrap advantage over each alternative.</p>
+<div class="scroll"><table><caption>Post-subiculum sessions passing the forecast check at 100 ms</caption><thead><tr><th>State</th><th>Adjust directional strength</th><th>Account for total firing and relearn preferences</th></tr></thead><tbody>
+<tr><td>Wake</td><td>22/22</td><td>22/22</td></tr><tr><td>REM</td><td>3/6</td><td>4/6</td></tr><tr><td>SWS</td><td>18/22</td><td>20/22</td></tr></tbody></table></div>
+<p>Mouse32 passed in wake and SWS under both approaches, and in REM only under the second. Changing the amount of detail retained also mattered. In SWS, 18/22 passed using all cells or ten principal components, compared with 13/22 using two. With directional adjustment, 19, 19, 18 and 13 sessions passed at 20, 50, 100 and 200 ms respectively.</p>
+<p>In the 66 development simulations, the second approach cut passes on negative controls from 17/36 to 1/36. It also reduced detection of known recovery from 19/24 to 14/24. Both methods passed all six external replays, which produced identical spikes to the simulated restoring process.</p>
+<p><a href="experiments/phase3/mouse.png">Mouse32 movement and split-cell checks</a> · <a href="experiments/phase3/validation.png">Development simulations</a></p>
+</section>
+<section id="independent">
+<h2>Independent checks · 340 fresh simulations</h2>
+<p><strong>The test failed to distinguish internal repair from changing outside signals.</strong> We froze the analysis before running 200 new trials with the original simulator and 140 with a separately written simulator. When all cells changed strength together, the method usually handled it. When an outside signal strengthened one group and weakened another, every trial passed despite having no internal repair mechanism.</p>
+<div class="scroll"><table><caption>Forecast passes out of 20 fresh trials per condition. On controls, a pass would mislead anyone interpreting it as evidence of internal repair.</caption>
+<thead><tr><th>Condition</th><th>Original simulator</th><th>Alternative simulator</th></tr></thead><tbody>
+<tr><td>Outside direction and spike noise</td><td>0/20</td><td>1/20</td></tr>
+<tr><td>Shared change in firing strength</td><td>0/20</td><td>1/20</td></tr>
+<tr><td>Free wandering</td><td>1/20</td><td>—</td></tr>
+<tr><td>Bursts, changed preferences, four preferred angles</td><td>0/20 each</td><td>—</td></tr>
+<tr class="failure"><td>Outside signal affects groups oppositely</td><td>—</td><td>20/20</td></tr>
+<tr class="failure"><td>Outside signal switches between patterns</td><td>—</td><td>20/20</td></tr>
+<tr><td>Known 30 ms recovery</td><td>2/20</td><td>—</td></tr>
+<tr><td>Known 70 ms recovery</td><td>15/20</td><td>13/20</td></tr>
+<tr><td>Known 150 ms recovery</td><td>19/20</td><td>18/20</td></tr>
+<tr><td>Known 500 ms recovery</td><td>20/20</td><td>20/20</td></tr></tbody></table></div>
+<p>Each dash marks an untested condition. The planned ceiling was 10% passes per negative condition. Both highlighted controls reached 100% (95% Wilson interval 84–100%). Both simulators met the 80% detection target for 150 and 500 ms recovery.</p>
+<p><strong>Detecting recovery and timing it are different challenges.</strong> With the alternative simulator, true times of 70, 150 and 500 ms produced median estimates of 100, 131 and 317 ms. The nominal 95% rate intervals covered the truth in 15, 16 and 10 of 20 trials respectively.</p>
+<h3>What repeated in the recordings?</h3>
+<p>On blocks skipped by Phase III, the forecast passed in 20/21 eligible SWS recordings, 3/3 wake recordings and 0/1 REM recording. These are different subsets of the same animals. They support repeatability in sleep but cannot establish a difference between states or replication in new animals.</p>
+<p><strong>What we can defend.</strong> Neural activity contains predictable changes. Identifying the cause requires evidence that separates the recorded circuit’s own response from input arriving from elsewhere.</p>
+<p><a href="experiments/independent/summary.csv">All simulation intervals (CSV)</a> · <a href="experiments/independent/temporal.csv">Recording checks (CSV)</a> · <a href="experiments/independent/PLAN.md">Locked plan</a></p>
+</section>
+<section id="terms">
+  <h2>Reading the scores</h2>
+  <dl>
+    <dt><strong>Circular MAE</strong></dt><dd>Mean shortest angular distance between estimated and tracked heading. Lower is better; 0.406 rad is about 23°.</dd>
+    <dt><strong>σ</strong></dt><dd>Fitted diffusion scale of the latent compass, in radians per square root second. Higher values indicate faster modelled diffusion.</dd>
+    <dt><strong>Circular variance</strong></dt><dd>Spread of the decoded angular posterior. Larger values indicate less concentrated estimates.</dd>
+    <dt><strong>Ring score</strong></dt><dd>Ratio of the longest to the second-longest persistent H1 lifetime, assessed against shuffled data.</dd>
+    <dt><strong>REM / SWS</strong></dt><dd>Rapid-eye-movement sleep / slow-wave sleep.</dd>
+  </dl>
+</section>
+<section id="sources">
+  <h2>Source records</h2>
+  <p>All values above are taken from this project's recorded results; no analyses were rerun to build this page.</p>
+  <p><a href="experiments/stability/REPORT.md">Phase II report</a> · <a href="experiments/stability/estimates.csv">Estimates</a> · <a href="experiments/stability/paired.csv">Paired tests</a></p>
+  <p><a href="experiments/phase3/REPORT.md">Phase III report</a> · <a href="experiments/phase3/estimates.csv">Estimates</a> · <a href="experiments/phase3/gain.csv">Firing controls</a> · <a href="experiments/phase3/paired.csv">Paired tests</a></p>
+  <p><a href="experiments/independent/REPORT.md">Independent validation report</a></p>
+  <ul><li><a href="archive.html">Browse each Phase I report, figure and run log</a></li><li><a href="results.zip">Download Phase I results (ZIP)</a></li><li><a href="report.html">Phase I report and reproduction commands</a></li><li><a href="guide.html">Project overview and run guide</a></li><li><a href="scripts/validate.py">Validation checks and decision rules</a></li><li><a href="scripts/run_dandi000939.py">Second-dataset analysis</a></li></ul>
+</section>
+
+</main>
+</body>
+</html>
