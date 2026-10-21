@@ -12,7 +12,7 @@ from markdown_it import MarkdownIt
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
 OUT.mkdir(exist_ok=True)
-source = (ROOT / "results.html").read_text()
+source = (ROOT / "results-reference.html").read_text()
 style = re.search(r"<style>(.*?)</style>", source, re.S).group(1)
 style += (
     "\nimg{max-width:100%;height:auto}pre{overflow:auto;"
@@ -31,7 +31,7 @@ def page(title, body):
         f'<nav aria-label="Page sections"><a href="index.html">'
         f'Overview</a><a href="report.html">Full report</a>'
         f'<a href="archive.html">All reports and figures</a>'
-        f'<a href="results.zip">Download all results</a>'
+        f'<a href="results.zip">Download Phase I results</a>'
         f"</nav></header>{body}<footer>Research results snapshot</footer>"
         f"</main></body>"
         f"</html>"
@@ -96,6 +96,13 @@ intro = (
 with zipfile.ZipFile(OUT / "results.zip", "w", zipfile.ZIP_DEFLATED) as archive:
     for p in files + [Path("RESULTS.md"), Path("README.md"), Path("manifest.json")]:
         archive.write(OUT / p, p.as_posix())
+for phase in ("stability", "phase3", "independent"):
+    dest = OUT / "experiments" / phase
+    dest.mkdir(parents=True, exist_ok=True)
+    for artifact in (ROOT / "experiments" / phase).iterdir():
+        if artifact.suffix in {".csv", ".md", ".png"}:
+            shutil.copy2(artifact, dest / artifact.name)
+
 source = source.replace('href="RESULTS.md"', 'href="report.html"').replace(
     'href="README.md"', 'href="guide.html"'
 )
@@ -103,19 +110,26 @@ source = source.replace(
     '<a href="#sources">Source records</a>',
     (
         '<a href="#sources">Source records</a><a href="report.html">'
-        'Full report</a><a href="archive.html">All reports '
+        'Phase I report</a><a href="archive.html">Phase I reports '
         "and figures</a>"
     ),
 )
 source = source.replace(
     '<ul><li><a href="report.html">',
     (
-        '<ul><li><a href="archive.html">Browse every report, '
+        '<ul><li><a href="archive.html">Browse each Phase I report, '
         'figure and run log</a></li><li><a href="results.zip">'
-        'Download all results (ZIP)</a></li><li><a href="report.html">'
+        'Download Phase I results (ZIP)</a></li><li><a href="report.html">'
     ),
 )
-(OUT / "index.html").write_text(source)
-(OUT / "results.html").write_text(source)
+(OUT / "results-reference.html").write_text(source)
+import build_story  # noqa: E402
+
+build_story.build()
+
+
 (OUT / ".nojekyll").touch()
+import runpy  # noqa: E402
+
+runpy.run_path(str(ROOT / "scripts/detailed_results.py"))
 print(f"Built site with {len(files)} result artifacts in {OUT}")

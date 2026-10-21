@@ -11,3 +11,6 @@ figures/
 !docs/results/**
 !docs/figures/
 !docs/figures/**
+
+# Local desktop shortcuts
+*.lnk

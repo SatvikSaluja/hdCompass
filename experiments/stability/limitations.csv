@@ -1,0 +1,65 @@
+mode,session,state,blocks,status
+adapt,sub-A3701_ses-191119,rem,3,insufficient blocks for reliable interval
+adapt,sub-A3702_ses-191126,rem,1,insufficient blocks for reliable interval
+adapt,sub-A3703_ses-191215,rem,3,insufficient blocks for reliable interval
+adapt,sub-A3706_ses-200313,rem,2,insufficient blocks for reliable interval
+adapt,sub-A3707_ses-200317,rem,0,missing split
+adapt,sub-A3710_ses-200609,rem,3,insufficient blocks for reliable interval
+adapt,sub-A3712_ses-200903a,rem,2,insufficient blocks for reliable interval
+adapt,sub-A3713_ses-200909a,rem,2,insufficient blocks for reliable interval
+adapt,sub-A3716_ses-201015b,rem,3,insufficient blocks for reliable interval
+adapt,sub-A3728_ses-210309b,rem,0,missing split
+adapt,sub-A3730_ses-210323b,rem,2,insufficient blocks for reliable interval
+adapt,sub-A5505_ses-200831,rem,4,insufficient blocks for reliable interval
+adapt,sub-A5506_ses-200914a,rem,4,insufficient blocks for reliable interval
+adapt,sub-A5507_ses-200920,rem,4,insufficient blocks for reliable interval
+adapt,sub-A5508_ses-200930,rem,1,insufficient blocks for reliable interval
+adapt,sub-A5801_ses-200924,rem,1,insufficient blocks for reliable interval
+primary,sub-A3701_ses-191119,rem,3,insufficient blocks for reliable interval
+primary,sub-A3702_ses-191126,rem,1,insufficient blocks for reliable interval
+primary,sub-A3703_ses-191215,rem,3,insufficient blocks for reliable interval
+primary,sub-A3706_ses-200313,rem,2,insufficient blocks for reliable interval
+primary,sub-A3707_ses-200317,rem,0,missing split
+primary,sub-A3710_ses-200609,rem,3,insufficient blocks for reliable interval
+primary,sub-A3712_ses-200903a,rem,2,insufficient blocks for reliable interval
+primary,sub-A3713_ses-200909a,rem,2,insufficient blocks for reliable interval
+primary,sub-A3716_ses-201015b,rem,3,insufficient blocks for reliable interval
+primary,sub-A3728_ses-210309b,rem,0,missing split
+primary,sub-A3730_ses-210323b,rem,2,insufficient blocks for reliable interval
+primary,sub-A5505_ses-200831,rem,4,insufficient blocks for reliable interval
+primary,sub-A5506_ses-200914a,rem,4,insufficient blocks for reliable interval
+primary,sub-A5507_ses-200920,rem,4,insufficient blocks for reliable interval
+primary,sub-A5508_ses-200930,rem,1,insufficient blocks for reliable interval
+primary,sub-A5801_ses-200924,rem,1,insufficient blocks for reliable interval
+smooth,sub-A3701_ses-191119,rem,3,insufficient blocks for reliable interval
+smooth,sub-A3702_ses-191126,rem,1,insufficient blocks for reliable interval
+smooth,sub-A3703_ses-191215,rem,3,insufficient blocks for reliable interval
+smooth,sub-A3706_ses-200313,rem,2,insufficient blocks for reliable interval
+smooth,sub-A3707_ses-200317,rem,0,missing split
+smooth,sub-A3710_ses-200609,rem,3,insufficient blocks for reliable interval
+smooth,sub-A3712_ses-200903a,rem,2,insufficient blocks for reliable interval
+smooth,sub-A3713_ses-200909a,rem,2,insufficient blocks for reliable interval
+smooth,sub-A3716_ses-201015b,rem,3,insufficient blocks for reliable interval
+smooth,sub-A3728_ses-210309b,rem,0,missing split
+smooth,sub-A3730_ses-210323b,rem,2,insufficient blocks for reliable interval
+smooth,sub-A5505_ses-200831,rem,4,insufficient blocks for reliable interval
+smooth,sub-A5506_ses-200914a,rem,4,insufficient blocks for reliable interval
+smooth,sub-A5507_ses-200920,rem,4,insufficient blocks for reliable interval
+smooth,sub-A5508_ses-200930,rem,1,insufficient blocks for reliable interval
+smooth,sub-A5801_ses-200924,rem,1,insufficient blocks for reliable interval
+thin,sub-A3701_ses-191119,rem,3,insufficient blocks for reliable interval
+thin,sub-A3702_ses-191126,rem,1,insufficient blocks for reliable interval
+thin,sub-A3703_ses-191215,rem,3,insufficient blocks for reliable interval
+thin,sub-A3706_ses-200313,rem,2,insufficient blocks for reliable interval
+thin,sub-A3707_ses-200317,rem,0,missing split
+thin,sub-A3710_ses-200609,rem,3,insufficient blocks for reliable interval
+thin,sub-A3712_ses-200903a,rem,2,insufficient blocks for reliable interval
+thin,sub-A3713_ses-200909a,rem,2,insufficient blocks for reliable interval
+thin,sub-A3716_ses-201015b,rem,3,insufficient blocks for reliable interval
+thin,sub-A3728_ses-210309b,rem,0,missing split
+thin,sub-A3730_ses-210323b,rem,2,insufficient blocks for reliable interval
+thin,sub-A5505_ses-200831,rem,4,insufficient blocks for reliable interval
+thin,sub-A5506_ses-200914a,rem,4,insufficient blocks for reliable interval
+thin,sub-A5507_ses-200920,rem,4,insufficient blocks for reliable interval
+thin,sub-A5508_ses-200930,rem,1,insufficient blocks for reliable interval
+thin,sub-A5801_ses-200924,rem,1,insufficient blocks for reliable interval
