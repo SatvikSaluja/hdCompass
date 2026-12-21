@@ -15,16 +15,21 @@
     </nav>
   </header>
   <main id="top">
-    <button id="motion">Pause illustrations</button>
     <div class="hero">
       <div>
         <small>Population neuroscience　 /　 6 min read</small>
         <h1>Inside the<br />neural compass</h1>
+        <p class="finding">
+          A test for self-repair in the brain's compass can be passed by cells
+          with no feedback at all.
+        </p>
         <p>
-          Can we read a mouse’s internal sense of direction from brain activity,
-          track how it changes and discover what keeps it stable?
+          We tracked how the activity patterns that encode a mouse’s heading
+          change after a disturbance. Knowing what drives their return helps us
+          tell whether the compass repairs itself.
         </p>
         <a class="cta" href="#topology">Follow the evidence ↓</a>
+        <button id="motion">Pause illustrations</button>
       </div>
       <figure>
         <canvas
@@ -41,8 +46,25 @@
     <div class="stats">
       <div><b>23</b>recordings across two regions</div>
       <div><b>23°</b>Mouse32 blocked wake error</div>
-      <div><b>21 / 22</b>higher SWS σ · original HMM</div>
+      <div>
+        <b>40 / 40</b>trials with two outside inputs that passed the recovery
+        test
+      </div>
       <div><b>340</b>fresh simulation tests</div>
+    </div>
+    <div class="summary-box">
+      <p>
+        <strong>Supported</strong> · Spikes reveal heading, and changes in the
+        pattern are predictable.
+      </p>
+      <p>
+        <strong>Method-dependent</strong> · Loop detection and estimates of
+        motion during sleep.
+      </p>
+      <p>
+        <strong>Unresolved</strong> · Whether feedback within the circuit
+        restores the pattern.
+      </p>
     </div>
     <div class="route">
       <a href="#topology">Topology</a> → <a href="#geometry">Geometry</a> →
@@ -53,16 +75,16 @@
       <small>01　/　Topology</small>
       <h2>Do the activity patterns form a loop?</h2>
       <p>
-        Each row below belongs to a neuron. Count its spikes every tenth of a
-        second. Each column then describes one moment across the population.
+        Mouse32 wake, first four seconds. Each row is a cell. Count its spikes
+        in 100 ms windows to get the columns on the right.
       </p>
       <div class="pair">
         <article>
-          <h3>Spike times · first 4 s of wake</h3>
+          <h3>Each cell fires at different moments</h3>
           <div id="raster"></div>
         </article>
         <article>
-          <h3>Counts · 40 windows of 100 ms</h3>
+          <h3>Counting spikes turns each moment into a column</h3>
           <div id="counts"></div>
         </article>
       </div>
@@ -70,38 +92,49 @@
         31 recorded → 19 firing ≥1 Hz → Square root → Smooth at 100 ms →
         Standardize per cell → PCA · 19 to 10
       </div>
-      <div class="three">
-        <article>
-          <h3>Variance by component</h3>
-          <div id="var"></div>
-        </article>
-        <article>
-          <h3>Before filtering</h3>
-          <div id="before"></div>
-        </article>
-        <article>
-          <h3>Denser half retained</h3>
-          <div id="after"></div>
-        </article>
-      </div>
       <p>
-        For the loop test, keep patterns with close neighbours and choose 800
-        points spread across them. Increase the allowed distance between points.
-        A long bar marks an opening that survives many distance cutoffs.
+        Principal component analysis (PCA) summarizes shared changes across
+        cells in fewer coordinates.
       </p>
+      <details>
+        <summary>More detail · PCA and filtering</summary>
+        <div class="three">
+          <article>
+            <h3>Variance by component</h3>
+            <div id="var"></div>
+          </article>
+          <article>
+            <h3>Before filtering</h3>
+            <div id="before"></div>
+          </article>
+          <article>
+            <h3>Denser half retained</h3>
+            <div id="after"></div>
+          </article>
+        </div>
+      </details>
+      <details>
+        <summary>More detail · how the loop is measured</summary>
+        <p>
+          For the loop test, keep patterns with close neighbours and choose 800
+          points spread across them. Increase the allowed distance between
+          points. A long bar marks an opening that survives many distance
+          cutoffs.
+        </p>
+      </details>
       <div class="pair">
         <article>
-          <h3>H₁ barcode · 20 longest loops</h3>
+          <h3>One H₁ bar outlasts the other loops</h3>
           <div id="barcode"></div>
         </article>
         <article>
-          <h3>Persistence diagram · 80 longest</h3>
+          <h3>One loop sits farthest from the diagonal</h3>
           <div id="diagram"></div>
         </article>
       </div>
       <div class="pair">
         <article>
-          <h3>Dominant loop score · Mouse32</h3>
+          <h3>The Mouse32 loop beats every shuffle</h3>
           <div id="nulls"></div>
           <p>Original 1.04 · filtered 4.92 · largest of 20 shuffles 1.48</p>
         </article>
@@ -125,13 +158,17 @@
         <a href="docs/results/mouse32_frozen/report.json">Mouse32 report</a>
       </details>
       <aside>
-        A loop tells us how patterns are arranged. To test attraction we need to
-        follow them through time.
+        The loop test found circular structure in Mouse32 and 12 of 22 external
+        recordings, while the source of that structure remains open.
       </aside>
     </section>
     <section id="geometry">
       <small>02　/　Geometry</small>
       <h2>Where is the mouse facing?</h2>
+      <p>
+        Isomap draws nearby activity patterns on a map by following paths
+        through their neighbours.
+      </p>
       <div class="flow">
         PCA · 10 coordinates → Isomap · 2 coordinates → Fit circle → Read angle
         → Learn firing rates
@@ -143,7 +180,7 @@
       </p>
       <div class="pair">
         <article>
-          <h3>Rotate the first three PCA axes</h3>
+          <h3>Activity follows a curved band in PCA</h3>
           <canvas id="three" width="760" height="520"></canvas
           ><label
             >Rotation <input id="rotate" type="range" max="360" value="35"
@@ -165,7 +202,7 @@
       </div>
       <div class="pair">
         <article>
-          <h3>Isomap · fitted circle and angle</h3>
+          <h3>Position around the fitted centre gives an angle</h3>
           <canvas id="circle" width="760" height="520"></canvas
           ><label
             >Sample
@@ -177,38 +214,47 @@
           </div>
         </article>
         <article>
-          <h3>Wake heading · six seconds</h3>
+          <h3>The compass estimate follows tracked heading</h3>
           <div id="track"></div>
-          <h3>Absolute angular errors · 40 s</h3>
+          <ul class="legend" aria-label="Wake heading plot legend">
+            <li class="camera">Camera heading</li>
+            <li class="independent">Independent windows</li>
+            <li class="temporal">Time-informed decoder</li>
+          </ul>
+          <h3>Using nearby times shifts errors toward zero</h3>
           <div id="hist"></div>
-          <p>
-            Teal shows the time-informed decoder. Orange treats each window
-            separately. Dark grey shows tracking. These excerpts reuse fitting
-            data.
-          </p>
+          <p>These excerpts reuse fitting data.</p>
         </article>
       </div>
-      <article>
-        <h3>What each cell contributes</h3>
-        <div id="tuning"></div>
-        <label
-          >Neuron ID
-          <select id="cell"></select></label
-        ><output id="peak"></output>
-        <div id="curve"></div>
-      </article>
-      <p>
-        The colour scale uses square roots to reveal low rates. Read across a
-        row to see the expected spikes per second at each of 60 six-degree bins.
-        Read down a column to see the whole pattern expected at one angle.
-      </p>
+      <details>
+        <summary>More detail · tuning by neuron</summary>
+        <article>
+          <h3>What each cell contributes</h3>
+          <div id="tuning"></div>
+          <label
+            >Neuron ID
+            <select id="cell"></select></label
+          ><output id="peak"></output>
+          <div id="curve"></div>
+        </article>
+        <p>
+          The colour scale uses square roots to reveal low rates. Read across a
+          row to see the expected spikes per second at each of 60 six-degree
+          bins. Read down a column to see the whole pattern expected at one
+          angle.
+        </p>
+      </details>
       <div class="pair">
         <article>
-          <h3>Mouse32 · blocked wake error</h3>
+          <h3>Using nearby times reduces blocked wake error</h3>
+          <p>
+            The hidden Markov model (HMM) estimates direction from spikes across
+            nearby windows.
+          </p>
           <div id="mae"></div>
         </article>
         <article>
-          <h3>22 external sessions · in-sample median</h3>
+          <h3>The decoding pattern repeats across 22 sessions</h3>
           <div id="external"></div>
         </article>
       </div>
@@ -220,18 +266,25 @@
         camera-trained comparison uses tracked values to learn rates.
         <a href="docs/results/validation/real.json">Validation records</a>
       </details>
+      <aside>
+        Wake activity predicts tracked heading, while the accuracy of internal
+        heading during sleep remains unknown.
+      </aside>
     </section>
     <section id="time">
       <small>03　/　Temporal dynamics</small>
       <h2>What changes when the mouse sleeps?</h2>
       <div class="states">
         <b>Wake · movement and landmarks</b><b>REM · altered sensory input</b
-        ><b>SWS · slow-wave sleep</b>
+        ><b>Slow-wave sleep (SWS)</b>
       </div>
       <p>
-        Sleep changes the cues available to the compass. Other brain regions can
-        still drive the recorded cells. The sleeping animal’s physical heading
-        gives us no direct check on its internal angle.
+        Sleep changes sensory cues while other brain regions can still drive the
+        recorded cells.
+      </p>
+      <p>
+        The HMM combines spikes with a rule for how far heading can move in one
+        step. The symbol σ sets the spread of those steps.
       </p>
       <div class="flow">
         Spikes → 20 ms counts → Poisson likelihood → Wrapped Gaussian step → HMM
@@ -239,11 +292,11 @@
       </div>
       <div class="pair">
         <article>
-          <h3>Expected · 19 × 60 rates</h3>
+          <h3>Expected rates vary with direction</h3>
           <div id="mini"></div>
         </article>
         <article>
-          <h3>Observed · 19 × 300 wake counts</h3>
+          <h3>Observed spikes vary from moment to moment</h3>
           <canvas id="observed" width="800" height="330"></canvas>
           <p>
             Same neuron order as the rate matrix. Left to right · 0–6 s. Dark to
@@ -266,11 +319,11 @@
           Earlier spikes → Forward estimate → Combine ← Backward evidence ←
           Later spikes
         </div>
-        <h3>Probability of each heading over time</h3>
+        <h3>Nearby spikes concentrate heading probability</h3>
         <canvas id="posterior" width="1200" height="260"></canvas>
         <p>
-          Top to bottom · 360° to 0° in the learned frame. Brighter pixels carry
-          more probability. The cursor marks the selected window.
+          Brightness shows probability. The cursor marks the selected window.
+          Top to bottom, 360° to 0°.
         </p>
       </article>
       <div class="pair">
@@ -288,32 +341,35 @@
           >
         </article>
         <article>
-          <h3>Mouse32 · recorded spike excerpts</h3>
+          <h3>The decoded compass moves across all three states</h3>
           <div id="clocks"></div>
           <button id="play">Play six seconds</button>
           <p>
-            Separate periods, synchronized for playback. The pointers show
-            inferred directions in the learned frame.
+            Pointers show inferred heading from separate periods, played
+            together.
           </p>
         </article>
       </div>
       <div class="pair">
         <article>
-          <h3>Original σ · paired sessions</h3>
+          <h3>Fitted steps are usually wider in slow-wave sleep</h3>
           <div id="paired"></div>
         </article>
         <article>
-          <h3>Higher SWS values than wake</h3>
+          <h3>The sleep contrast depends on the method</h3>
           <div id="compare"></div>
-          <p>
-            The original HMM uses 20 ms windows. The refit uses 100 ms and
-            separate training blocks. Direct displacement measures changes
-            between projected angles.
-          </p>
+          <details>
+            <summary>More detail · comparing angular estimates</summary>
+            <p>
+              The original HMM uses 20 ms windows. The refit uses 100 ms and
+              separate training blocks. Direct displacement measures changes
+              between projected angles.
+            </p>
+          </details>
         </article>
       </div>
       <article>
-        <h3>Growth of squared angular displacement · median rad²/s</h3>
+        <h3>Sleep displacement grows faster at short lags</h3>
         <div id="slopes"></div>
         <p>
           SWS grew faster in 21/22 sessions early and 0/22 later. A full turn
@@ -332,8 +388,8 @@
         validation, nominal 90% regions covered only 64% of headings.
       </details>
       <aside>
-        The HMM assumes a circle. Larger fitted σ cannot establish that
-        positions along it are equally stable.
+        Angular movement changed with sleep state and measurement timescale,
+        leaving intrinsic tangential neutrality unresolved.
       </aside>
     </section>
     <section id="cause">
@@ -368,34 +424,42 @@
       <h3>Measure the departure in cell space</h3>
       <div class="pair">
         <article>
-          <h3>Held-out wake · first two PCs for display</h3>
+          <h3>Each pattern has a nearest point on the curve</h3>
           <div id="normal"></div>
           <label
             >Observation
             <input type="range" id="obs" max="599" value="32" /></label
           ><output id="dist"></output>
-          <p>
-            The segment connects the observation to its nearest reference on the
-            curve in 19 dimensions. Its projected length can be misleading.
-          </p>
+          <details>
+            <summary>More detail · distance in cell space</summary>
+            <p>
+              The segment connects the observation to its nearest reference on
+              the curve in 19 dimensions. Its projected length can be
+              misleading.
+            </p>
+          </details>
         </article>
         <article>
-          <h3>After a large departure · Mouse32</h3>
+          <h3>Large departures usually shrink after the crossing</h3>
           <div id="events"></div>
-          <p>
-            Teal · wake, violet · REM, orange · SWS. Mean distance relative to
-            the crossing value, from two seconds before to two seconds after.
-            Wake 63 events, REM 70, SWS 376.
-          </p>
+          <details>
+            <summary>More detail · event counts and colour key</summary>
+            <p>
+              Teal · wake, violet · REM, orange · SWS. Mean distance relative to
+              the crossing value, from two seconds before to two seconds after.
+              Wake 63 events, REM 70, SWS 376.
+            </p>
+          </details>
         </article>
       </div>
       <div class="pair">
         <article>
-          <h3>External return rates · κ per second</h3>
+          <h3>Departures fade faster in slow-wave sleep</h3>
+          <p>κ is the fitted rate of return, measured per second.</p>
           <div id="rates"></div>
         </article>
         <article>
-          <h3>Mouse32 · apparent decay time</h3>
+          <h3>The shortest fitted decay takes less than one bin</h3>
           <div id="tau"></div>
           <p>
             All 22 external sessions showed faster apparent SWS recovery. The
@@ -451,7 +515,8 @@
           Require at least five test blocks. Compare three simpler forecasts.
         </article>
       </div>
-      <div class="pair">
+      <details>
+        <summary>More detail · development simulations</summary>
         <article>
           <h3>Development · 66 simulations</h3>
           <div id="trade"></div>
@@ -460,21 +525,25 @@
             fast recoveries. Six external replays passed both tests.
           </p>
         </article>
-        <article>
-          <h3>External SWS forecast passes</h3>
-          <div id="windows"></div>
-          <p>
-            With directional adjustment at 100 ms, retaining ten PCs gave 18/22
-            passes. Reducing to two gave 13/22.
-          </p>
-        </article>
-      </div>
-      <p>
-        The initial model lost to a simpler forecast in 59/64 comparisons.
-        Restoring a missing persistent component reduced error in all 64
-        comparisons against the same formula without that component. With firing
-        controls, 22/22 wake, 4/6 eligible REM and 20/22 SWS sessions passed.
-      </p>
+      </details>
+      <article>
+        <h3>Forecast passes vary with window size</h3>
+        <div id="windows"></div>
+        <p>
+          With directional adjustment at 100 ms, retaining ten PCs gave 18/22
+          passes. Reducing to two gave 13/22.
+        </p>
+      </article>
+      <details>
+        <summary>More detail · forecast comparisons</summary>
+        <p>
+          The initial model lost to a simpler forecast in 59/64 comparisons.
+          Restoring a missing persistent component reduced error in all 64
+          comparisons against the same formula without that component. With
+          firing controls, 22/22 wake, 4/6 eligible REM and 20/22 SWS sessions
+          passed.
+        </p>
+      </details>
       <details>
         <summary>Forecast rule and known recovery times</summary>
         Predict future residuals by multiplying the present deviation by [B + A

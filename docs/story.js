@@ -74,6 +74,7 @@ const $ = (id) => document.getElementById(id),
   each = (a, f) => a.map(f).join(""),
   val = (id) => +$(id).value;
 function bars(id, labels, vs, cap, units = "", colors = C) {
+  const caps = Array.isArray(cap) ? cap : labels.map(() => cap);
   svg(
     id,
     labels.length * 47,
@@ -81,12 +82,17 @@ function bars(id, labels, vs, cap, units = "", colors = C) {
       labels,
       (label, i) =>
         txt(2, 15 + 47 * i, label, "start") +
-        txt(457, 15 + 47 * i, vs[i] + units, "end") +
+        txt(
+          457,
+          15 + 47 * i,
+          Array.isArray(cap) ? vs[i] + "/" + caps[i] : vs[i] + units,
+          "end",
+        ) +
         rect(2, 22 + i * 47, 455, 14, "#eaf0ef") +
         rect(
           2,
           22 + i * 47,
-          (455 * vs[i]) / cap,
+          (455 * vs[i]) / caps[i],
           14,
           colors[i % colors.length],
         ),
@@ -322,11 +328,10 @@ bars(
   "loops",
   ["Synthetic · original", "Synthetic · filtered", "External recordings"],
   [33, 36, 12],
-  36,
+  [36, 36, 22],
   "",
   [M, W, K],
 );
-$("loops").innerHTML += "<small>33/36 · 36/36 · 12/22</small>";
 let arc = arr(13, (i) => [
   230 + 160 * cos(PI + (i * PI) / 12),
   210 + 160 * sin(PI + (i * PI) / 12),
@@ -553,12 +558,10 @@ bars(
     "True detections · refined",
   ],
   [17, 1, 19, 14],
-  36,
+  [36, 36, 24, 24],
   "",
   [S, W, K, W],
 );
-$("trade").innerHTML +=
-  "<small>Controls 17/36 → 1/36 · Recovery 19/24 → 14/24</small>";
 bars(
   "windows",
   ["20 ms", "50 ms", "100 ms", "200 ms"],
@@ -646,11 +649,12 @@ $("release").onclick = () => {
   animate(2);
 };
 let reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function animate(t) {
+function animate(t, force = false) {
   const u = (t % 5) / 5,
     v = min(1, u * 3),
     z = exp(-max(0, u - 0.32) * 8);
   function visible(id) {
+    if (force) return true;
     const b = $(id).getBoundingClientRect();
     return b.bottom >= 0 && b.top < innerHeight;
   }
@@ -759,7 +763,7 @@ $("motion").onclick = () => {
   animate(2);
 };
 motion();
-animate(2);
+animate(2, true);
 $("sigma").onchange = () => animate(2);
 let last = 0,
   prev = 0;
